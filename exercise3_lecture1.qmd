@@ -1,0 +1,19 @@
+---
+title: "exercise3_lecture1"
+format: html
+author: "Mohamed Hussein"
+editor: visual
+---
+
+## Quarto
+
+```{r}
+print("Hello R!")
+```
+
+```{python}
+print("Hello Python!")
+```
+
+-   Click **Render** at the top of the Quarto editor.
+-   The HTML file will be generated in the same folder as `exercise3.qmd`.
