@@ -1,3 +1,6 @@
 exercise1.R → R script calculating the mean of a vector
 exercise2.py → Python script calculating the average of a list
 exercise3.qmd → Quarto document with R and Python chunks
+exercise5.R --> Scatterplot on R
+exercise6.py --> Histogram on Python 
+exercise7.qmd --> Rendering to HTML & PDF

@@ -1,0 +1,71 @@
+---
+title: "exercise7_lecture1"
+author: "Mohamed Hussein"
+date: "2025-10-11"
+format:
+  html: default
+  pdf: default
+---
+
+## Introduction
+
+This document demonstrates how to include both **R** and **Python** code chunks in a Quarto document. It shows summary statistics for the `mtcars` dataset in R, and a plot of the `iris` dataset in Python.
+
+```{r}
+#To verify if tinytex is installed
+tinytex::is_tinytex()
+```
+
+## R Summary Table
+
+```{r}
+# Summary statistics of mtcars 
+summary(mtcars)
+```
+
+## Python Plot
+
+```{r}
+library(reticulate)
+# Force Quarto à utiliser ton Python principal
+use_python("C:/Users/Mohamed/Desktop/python.exe", required = TRUE)
+```
+
+```{python}
+
+# Import libraries
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+import pandas as pd
+
+# Load iris dataset
+iris = load_iris()
+df = pd.DataFrame(data=iris.data, columns=iris.feature_names)
+
+# Scatter plot of sepal length vs sepal width
+plt.scatter(df['sepal length (cm)'], df['sepal width (cm)'], c='blue', alpha=0.6)
+plt.xlabel('Sepal Length (cm)')
+plt.ylabel('Sepal Width (cm)')
+plt.title('Iris Dataset: Sepal Length vs Width')
+plt.show()
+```
+
+## Render the document on RStudio
+
+Click on the Render button, and choose your desired format (html/pdf)
+
+## Render the document via the terminal
+
+Type the respective lines in the terminal to get the desired format (html/pdf)
+
+### Render HTML:
+
+`quarto render exercise7_lecture1.qmd --to html`
+
+`start exercise7_lecture1.html`
+
+### Render PDF: 
+
+`quarto render exercise7_lecture1.qmd --to pdf`
+
+`start exercise7_lecture1.pdf`
