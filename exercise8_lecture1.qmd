@@ -1,26 +1,47 @@
 ---
 title: "exercise8_lecture1"
+author: "Mohamed Hussein"
+date: "2025-10-12"
 format: html
 editor: visual
 ---
 
-## Quarto
+# Introduction
 
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+This exercise demonstrates how to combine **R and Python code** in a single Quarto document, compute a simple statistic in R, and visualize data in Python. The goal is to practice reproducible workflows suitable for GitHub.
 
 ```{r}
-1 + 1
+# Ensure proper Python is used
+library(reticulate)
+use_python("C:/Users/Mohamed/Desktop/python.exe", required = TRUE)
 ```
 
-You can add options to executable code like this
+# R Analysis
+
+Compute the mean of `mpg` in the `mtcars` dataset:
 
 ```{r}
-#| echo: false
-2 * 2
+mean_mpg <- mean(mtcars$mpg)
+mean_mpg
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+# Python Analysis
+
+Load the Iris dataset and plot sepal length vs sepal width:
+
+```{python}
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+import pandas as pd
+
+# Load iris dataset
+iris = load_iris()
+df = pd.DataFrame(data=iris.data, columns=iris.feature_names)
+
+# Scatter plot
+plt.scatter(df['sepal length (cm)'], df['sepal width (cm)'], c='blue', alpha=0.6)
+plt.xlabel('Sepal Length (cm)')
+plt.ylabel('Sepal Width (cm)')
+plt.title('Iris Dataset: Sepal Length vs Width')
+plt.show()
+```

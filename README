@@ -4,3 +4,4 @@ exercise3.qmd → Quarto document with R and Python chunks
 exercise5.R --> Scatterplot on R
 exercise6.py --> Histogram on Python 
 exercise7.qmd --> Rendering to HTML & PDF
+exercise8.qmd --> Summary exercise, Results are reproducible via Quarto and GitHub
